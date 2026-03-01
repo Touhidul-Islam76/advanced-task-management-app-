@@ -8,6 +8,9 @@ Route::group(['prefix' => 'v1'], function(){
     Route::group(['prefix' => 'auth'], function(){
         Route::post('register',[AuthController::class, 'register']);
         Route::post('login',[AuthController::class, 'login']);
+        Route::post('forgetpass',[AuthController::class, 'forgetPassword']);
+        Route::post('forgetpassverifyotp',[AuthController::class, 'forgetPasswordVerify']);
+        Route::post('forgetpassreset',[AuthController::class, 'forgetPasswordReset']);
         Route::group(['middleware' => 'auth:sanctum'], function(){
             Route::get('user', [UserController::class, 'profile']);
             Route::put('user/update', [UserController::class, 'profileUpdate']);
