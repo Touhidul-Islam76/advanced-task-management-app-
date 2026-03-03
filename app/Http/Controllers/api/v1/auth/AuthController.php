@@ -24,7 +24,15 @@ class AuthController extends Controller
 
         try {
 
-            $user = User::create($req->validated());
+            $data = $req->validated();
+            if($req->hasFile('profile_img')){
+
+            $path = $req->file('profile_img')->store('profile_images', 'public');
+            $data['profile_img'] = $path;
+
+            }
+
+            $user = User::create($data);
             return $this->success(new UserResource($user), "Registration Successful", 201);
         } catch (\Exception $e) {
             Log::error('Registration Error: ' . $e->getMessage());
