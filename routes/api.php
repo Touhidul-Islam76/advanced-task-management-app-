@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\api\v1\auth\AuthController;
 use App\Http\Controllers\api\v1\UserController;
+use App\Http\Controllers\groupController;
+use App\Http\Controllers\GroupController as ControllersGroupController;
+use App\Http\Controllers\GroupUserController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,6 +22,14 @@ Route::group(['prefix' => 'v1'], function(){
         });
         Route::group(['middleware' => 'auth:sanctum'], function(){
             Route::apiResource('tasks', TaskController::class);
+        });
+        Route::group(['middleware' => 'auth:sanctum'], function(){
+            Route::apiResource('groups', ControllersGroupController::class);
+        });
+        Route::group(['middleware' => 'auth:sanctum'], function(){
+            Route::post('groups/{group}/users', [GroupUserController::class, 'store']);
+            Route::get('groups/{group}/users', [GroupUserController::class, 'index']);
+            Route::delete('groups/{group}/users/{users}', [GroupUserController::class, 'destroy']);
         });
     });
 });
