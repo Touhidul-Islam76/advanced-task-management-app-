@@ -53,4 +53,8 @@ class User extends Authenticatable
     public function tasks(){
         return $this->hasMany(Task::class, 'Created_by');
     }
+
+    public function groups(){
+        return $this->belongToMany(Group::class, 'groups_user');
+    }
 }
